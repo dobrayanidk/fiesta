@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<title>Invitación</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0c0c0c;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* CONTENEDOR */
+.container {
+  max-width: 500px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* HEADER */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5em;
+  margin: 0;
+}
+
+.header p {
+  color: #aaa;
+  margin-top: 10px;
+}
+
+.divider {
+  width: 60px;
+  height: 2px;
+  background: #c9a96e;
+  margin: 20px auto;
+}
+
+/* TARJETAS */
+.card {
+  background: #121212;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 20px;
+  border: 1px solid #1f1f1f;
+}
+
+/* TITULOS */
+.card h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+/* TEXTO */
+.card p {
+  margin: 6px 0;
+  color: #ccc;
+}
+
+/* GALERIA */
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 10px;
+  height: 120px;
+  object-fit: cover;
+}
+
+/* MAPA */
+.map {
+  width: 100%;
+  height: 250px;
+  border: none;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+/* BOTON */
+.btn {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  border-radius: 12px;
+  background: #c9a96e;
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  color: #777;
+  font-size: 0.9em;
+}
+.countdown-card {
+  text-align: center;
+}
+
+.flip-clock {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.flip-unit {
+  text-align: center;
+  flex: 1;
+}
+
+.flip {
+  background: #111;
+  border-radius: 10px;
+  padding: 15px 0;
+  font-size: 2em;
+  font-weight: bold;
+  color: #c9a96e;
+  position: relative;
+  perspective: 1000px;
+  box-shadow: inset 0 -4px 10px rgba(0,0,0,0.5);
+}
+
+/* EFECTO FLIP */
+.flip.animate {
+  animation: flipAnim 0.6s ease;
+}
+
+@keyframes flipAnim {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(-90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.flip-unit span {
+  font-size: 0.8em;
+  color: #aaa;
+  margin-top: 5px;
+  display: block;
+}
+.map-btn {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid #c9a96e;
+  color: #c9a96e;
+  text-decoration: none;
+  font-size: 0.9em;
+  transition: 0.3s;
+}
+
+.map-btn:hover {
+  background: #c9a96e;
+  color: black;
+}
+/* INTRO */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #0c0c0c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  z-index: 999;
+}
+
+#intro h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5em;
+  animation: fadeUp 1s ease;
+}
+
+#intro p {
+  color: #aaa;
+  margin-top: 10px;
+  animation: fadeUp 1.5s ease;
+}
+
+#intro button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  background: #c9a96e;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  animation: fadeUp 2s ease;
+}
+
+/* ANIMACIONES */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONTENIDO OCULTO AL INICIO */
+.container {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.8s ease;
+}
+
+.container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.6s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+<div id="intro">
+  <h1>Miguel & Marielena 🎂</h1>
+  <p>Te invitan a celebrar</p>
+  <button onclick="entrar()">Ver invitación</button>
+</div>
+<div class="container">
+
+  <div class="header">
+    <p>Estás invitado a celebrar</p>
+    <h1>Miguel & Marielena 🎂</h1>
+    <div class="divider"></div>
+  </div>
+
+  <!-- DETALLES -->
+  <div class="card">
+    <h2>Detalles del evento</h2>
+    <p>📅 15 de Abril</p>
+    <p>⏰ 6:00 PM</p>
+    <p>📍 C. Nicolás Bravo 49<br>Loma Bonita, Nezahualcóyotl</p>
+  </div>
+<div class="card countdown-card">
+  <h2>Faltan</h2>
+
+  <div class="flip-clock">
+
+    <div class="flip-unit">
+      <div class="flip" id="dias">00</div>
+      <span>Días</span>
+    </div>
+
+    <div class="flip-unit">
+      <div class="flip" id="horas">00</div>
+      <span>Horas</span>
+    </div>
+
+    <div class="flip-unit">
+      <div class="flip" id="minutos">00</div>
+      <span>Min</span>
+    </div>
+
+    <div class="flip-unit">
+      <div class="flip" id="segundos">00</div>
+      <span>Seg</span>
+    </div>
+
+  </div>
+</div>
+
+  <!-- MAPA -->
+  <div class="card">
+    <h2>Ubicación</h2>
+
+    <iframe 
+      class="map"
+      src="https://maps.google.com/maps?q=C.%20Nicolás%20Bravo%2049,%20Loma%20Bonita,%20Nezahualcóyotl&t=&z=15&ie=UTF8&iwloc=&output=embed">
+    </iframe>
+<a class="map-btn" href="https://www.google.com/maps?q=C.%20Nicol%C3%A1s%20Bravo%2049%2C%20Loma%20Bonita%2C%20Nezahualc%C3%B3yotl" target="_blank">
+  Abrir en Google Maps 📍
+</a>
+  </div>
+
+  <!-- GALERIA -->
+  <div class="card">
+    <h2>Momentos</h2>
+    <div class="gallery">
+      <img src="https://picsum.photos/300?1">
+      <img src="https://picsum.photos/300?2">
+      <img src="https://picsum.photos/300?3">
+      <img src="https://picsum.photos/300?4">
+    </div>
+  </div>
+
+  <!-- BOTON -->
+  <a class="btn" href="https://wa.me/" target="_blank">
+    Confirmar asistencia 📲
+  </a>
+
+  <div class="footer">
+    Con cariño ❤️
+  </div>
+
+</div>
+<script>
+const fechaEvento = new Date("April 11, 2026 18:00:00").getTime();
+
+function actualizar(id, valor){
+  const el = document.getElementById(id);
+  
+  if(el.innerText != valor){
+    el.classList.remove("animate");
+    void el.offsetWidth; // reinicia animación
+    el.classList.add("animate");
+    el.innerText = valor;
+  }
+}
+
+setInterval(() => {
+  const ahora = new Date().getTime();
+  const diferencia = fechaEvento - ahora;
+
+  const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+  actualizar("dias", dias);
+  actualizar("horas", horas);
+  actualizar("minutos", minutos);
+  actualizar("segundos", segundos);
+
+}, 1000);
+</script>
+<script>
+function entrar(){
+  document.getElementById("intro").style.display = "none";
+
+  const cont = document.querySelector(".container");
+  cont.classList.add("show");
+}
+</script>
+<script>
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+  cards.forEach(card => {
+    const top = card.getBoundingClientRect().top;
+    if(top < window.innerHeight - 50){
+      card.classList.add("show");
+    }
+  });
+});
+</script>
+</body>
+</html>
